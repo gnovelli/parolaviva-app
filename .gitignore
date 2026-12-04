@@ -1,0 +1,22 @@
+# dipendenze e build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.expo/
+frontend/web-build/
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# segreti e configurazione locale
+.env
+.env.*
+!.env.example
+# editor / sistema
+.DS_Store
+*.log
+
+# worktree locali di Claude Code
+.claude/
+frontend/*.aab
