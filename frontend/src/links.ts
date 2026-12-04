@@ -5,6 +5,8 @@ import { trackEvent } from "@/src/api";
 
 export const SITE = "https://parolaviva.art";
 export const ATTRIBUTION = "Bibbia Martini — parolaviva.art";
+// Codice sorgente dell'app e del servizio API (GNU GPL v3.0).
+export const SOURCE_REPO = "https://github.com/gnovelli/parolaviva-app";
 
 export function trackedLink(link: string, medium: string, campaign = "quotidiano"): string {
   const sep = link.includes("?") ? "&" : "?";
@@ -14,6 +16,15 @@ export function trackedLink(link: string, medium: string, campaign = "quotidiano
 // Link senza protocollo e query, come stampato sulla card.
 export function shortLink(link: string): string {
   return link.replace(/^https?:\/\//, "").split(/[?#]/)[0];
+}
+
+// Apre un link che non è di parolaviva.art: nessun parametro UTM e nessun conteggio.
+export async function openExternal(url: string): Promise<void> {
+  if (Platform.OS === "web") {
+    window.open(url, "_blank");
+    return;
+  }
+  await WebBrowser.openBrowserAsync(url);
 }
 
 export async function openSite(link: string, target: string): Promise<void> {

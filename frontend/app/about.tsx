@@ -5,7 +5,7 @@ import { router, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ActionLink, Body, H1, H2 } from "@/src/components/ui";
 import { ScreenHeader } from "@/src/components/ScreenHeader";
-import { SITE, openSite } from "@/src/links";
+import { SITE, SOURCE_REPO, openExternal, openSite } from "@/src/links";
 import { fonts, makeStyles, spacing, useTheme } from "@/src/theme";
 
 const useStyles = makeStyles((c) => ({
@@ -37,6 +37,10 @@ const SECTIONS: { title: string; text: string }[] = [
   {
     title: "Meditazioni",
     text: "Le meditazioni sono © Giovanni Novelli, tutti i diritti riservati. L’app mostra solo titolo, riferimento e tema, con il link alla pagina originale: il testo si legge solo su parolaviva.art.",
+  },
+  {
+    title: "Codice sorgente",
+    text: "L’app e il suo servizio API sono software libero e open source, rilasciati con licenza GNU GPL versione 3: chiunque può leggere il codice, usarlo, modificarlo e ridistribuirlo alle stesse condizioni. Il codice è pubblico su GitHub. La licenza riguarda il codice, non i contenuti descritti qui sopra.",
   },
   {
     title: "Privacy",
@@ -84,7 +88,13 @@ export default function AboutScreen() {
               label="Open Data e API"
               icon="arrow-right"
               testID="about-opendata-link"
-              onPress={() => void openSite(SITE, "opendata")}
+              onPress={() => void openSite(`${SITE}/opendata`, "opendata")}
+            />
+            <ActionLink
+              label="Codice sorgente su GitHub"
+              icon="github"
+              testID="about-source-link"
+              onPress={() => void openExternal(SOURCE_REPO)}
             />
           </View>
 

@@ -2,6 +2,17 @@
 
 Versioni pubbliche. Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
+## [1.0.3] - 2026-12-04
+
+### Aggiunto
+- Licenze e privacy: nuova sezione "Codice sorgente" (software libero e open source, GNU GPL versione 3) con il link a questo repository.
+
+### Corretto
+- Licenze e privacy: "Open Data e API" apriva la home di parolaviva.art; ora apre la pagina Open Data.
+
+### Modificato
+- Versione 1.0.3.
+
 ## [1.0.2] - 2026-12-04
 
 Il servizio API entra nel repository. Il codice dell'app è identico alla 1.0.1.
