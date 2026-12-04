@@ -9,11 +9,24 @@ L'app non sostituisce il sito: rimanda sempre alla fonte, [parolaviva.art](https
 | Percorso | Contenuto |
 |---|---|
 | `frontend/` | App Expo (React Native, expo-router, TypeScript) |
+| `worker/` | Servizio API: Cloudflare Worker (TypeScript, Hono) con cache KV e contatori D1 |
 | `CHANGELOG.md` | Versioni dell'app |
 
 ## Servizio API
 
-L'app usa l'API pubblica `https://api.parolaviva.art`, che fa da cache e da proxy verso parolaviva.art. Il codice del servizio non è incluso nel repository pubblico. Per usare l'app non serve avviare nessun server.
+L'app usa l'API pubblica `https://api.parolaviva.art`, che fa da cache e da proxy verso parolaviva.art. Per usare l'app non serve avviare nessun server.
+
+Il codice del servizio è in `worker/`. Per provarlo o pubblicarne una copia propria:
+
+```bash
+cd worker
+npm ci
+npm test                                   # test di routing, senza rete
+cp wrangler.example.toml wrangler.toml     # poi inserire i propri identificativi KV e D1
+npm run dev                                # http://localhost:8787
+```
+
+Il servizio non contiene testi propri: inoltra le richieste alle API pubbliche di parolaviva.art, le conserva in cache e conta in forma anonima e aggregata alcune azioni.
 
 ## Requisiti
 

@@ -2,6 +2,18 @@
 
 Versioni pubbliche. Formato ispirato a [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
+## [1.0.2] - 2026-12-04
+
+Il servizio API entra nel repository. Il codice dell'app è identico alla 1.0.1.
+
+### Aggiunto
+- `worker/`: il servizio API dell'app, un Cloudflare Worker che inoltra le richieste alle API pubbliche di parolaviva.art, le conserva in cache e conta in forma anonima e aggregata alcune azioni. Con i test di routing (`npm test`).
+- `worker/wrangler.example.toml`: configurazione di esempio, da copiare e completare con i propri identificativi.
+- `README.md`: sezione sul servizio API con i comandi per provarlo.
+
+### Modificato
+- Versione 1.0.2.
+
 ## [1.0.1] - 2026-12-04
 
 Prima versione pubblicata in questo repository.

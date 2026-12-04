@@ -1,0 +1,44 @@
+# Esempio di configurazione. Copiare in wrangler.toml e inserire i propri identificativi:
+#   cp wrangler.example.toml wrangler.toml
+# Il wrangler.toml reale non è nel repository pubblico.
+
+name = "parolaviva-api"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+
+[vars]
+# URL upstream (nessun valore hardcoded nel codice).
+PAROLAVIVA_BASE = "https://parolaviva.art"
+
+# Cache API (sostituisce la collection Mongo api_cache).
+# Creare con: npx wrangler kv namespace create CACHE  → incollare qui l'id.
+[[kv_namespaces]]
+binding = "CACHE"
+id = "<ID_DEL_NAMESPACE_KV>"
+
+# Metriche anonime aggregate (sostituisce la collection Mongo metrics_daily).
+# Creare con: npx wrangler d1 create parolaviva-metrics  → incollare qui l'id,
+# poi: npx wrangler d1 execute METRICS --remote --file=./schema.sql
+[[d1_databases]]
+binding = "METRICS"
+database_name = "parolaviva-metrics"
+database_id = "<ID_DEL_DATABASE_D1>"
+
+# Dominio del servizio: sostituire con il proprio, oppure togliere il blocco per usare *.workers.dev.
+[[routes]]
+pattern = "api.example.org"
+custom_domain = true
+
+# Service binding SITE: serve solo se il Worker gira nella stessa zona Cloudflare del sito upstream
+# (una fetch verso la propria zona salterebbe il Worker del sito). Altrove non va configurato:
+# il codice usa la fetch normale.
+# [[services]]
+# binding = "SITE"
+# service = "nome-del-worker-del-sito"
+
+# Nessun log del Worker: né invocazioni né persistenza su Cloudflare Workers Logs.
+[observability]
+enabled = false
+
+[observability.logs]
+persist = false
